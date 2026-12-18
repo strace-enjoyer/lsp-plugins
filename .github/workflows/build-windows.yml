@@ -1,4 +1,4 @@
-name: Build on various Operating Systems
+name: Build for just windows
 
 on:
   workflow_dispatch: 
