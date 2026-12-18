@@ -1,7 +1,7 @@
 name: Build on various Operating Systems
 
 on:
-  workflow_run: 
+  workflow_dispatch: 
 
 env:
   CARLA_BRIDGE_DUMMY: 1
