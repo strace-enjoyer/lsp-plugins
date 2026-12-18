@@ -28,6 +28,9 @@ jobs:
             base-devel
             git
             mingw-w64-x86_64-gcc
+      - name: Attempt to enumerate rtlibs
+        shell: msys2 {0}
+        run: ls /mingw64/bin
       - uses: actions/checkout@v3
       - name: Configure project
         shell: msys2 {0}
