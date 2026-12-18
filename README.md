@@ -1,4 +1,6 @@
 fork note: you have to set crosscompile in features too if crosscompiling (not documented on build instructions)
+
+also the builds in actions require you to copy rtlibs/*.dll and lsp-r3d-wgl-lib.dll/lsp-r3d-wgl-lib-1.0.27.dll into the same directory as the .vst3/.clap/whatever so they can load the runtime dlls 
 # ABOUT
 
 LSP (Linux Studio Plugins) is a collection of open-source plugins
