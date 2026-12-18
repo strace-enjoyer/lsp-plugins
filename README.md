@@ -1,3 +1,4 @@
+fork note: you have to set crosscompile in features too if crosscompiling (not documented on build instructions)
 # ABOUT
 
 LSP (Linux Studio Plugins) is a collection of open-source plugins
