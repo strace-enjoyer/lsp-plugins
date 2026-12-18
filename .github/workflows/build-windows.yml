@@ -1,0 +1,40 @@
+name: Build on various Operating Systems
+
+on:
+  workflow_run: 
+
+env:
+  CARLA_BRIDGE_DUMMY: 1
+  CARLA_BRIDGE_TESTING: native
+  # FIXME some system library is causing memory leaks, switch to --leak-check=full when fixed
+  PLUGIN_METADATA: .build/target/lsp-plugin-fw/plugins.json
+  VALGRIND_ARGS: --error-exitcode=255 --leak-check=no --track-origins=yes --suppressions=.github/workflows/valgrind.supp
+  VALGRIND_DEBUG_ARGS: --error-exitcode=255 --leak-check=full --track-origins=yes --keep-debuginfo=yes --suppressions=.github/workflows/valgrind.supp
+
+jobs:
+  windows_mingw64:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Setup MSYS2 and install dependencies
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          release: false
+          update: false
+          install: >-
+            base-devel
+            git
+            mingw-w64-x86_64-gcc
+      - uses: actions/checkout@v3
+      - name: Configure project
+        shell: msys2 {0}
+        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3'
+      - name: Fetch project dependencies
+        shell: msys2 {0}
+        run: make fetch
+      - name: Build project
+        shell: msys2 {0}
+        run: make VERBOSE=1
