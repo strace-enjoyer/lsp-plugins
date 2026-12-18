@@ -41,11 +41,18 @@ jobs:
       - name: Get binaries
         shell: msys2 {0}
         run: make install VERBOSE=1
+      - name: Copy libraries
+        shell: msys2 {0}
+        run: |
+          rtlibs="$(echo /mingw64/bin/lib{atomic-1,gcc_s_seh-1,gomp-1,quadmath-0,ssp-0,stdc++-6,winpthread-1}.dll)"
+          mkdir INSTALL/lib/rtlibs
+          cp $rtlibs INSTALL/lib/rtlibs/
+          echo 'dont forget to copy libraries from rtlibs and lsp-r3d-wgl-lib.dll/lsp-r3d-wgl-lib-(some version).dll into the same folder as the .vst3/.clap/whatever if they fail to load' > INSTALL/lib/README.txt
       - name: Exfiltrate binaries
         uses: actions/upload-artifact@v7.0.2
         with:
           name: build
           path: D:/a/lsp-plugins/lsp-plugins/INSTALL/*
-          retention-days: 1
+          retention-days: 90
           overwrite: true
           include-hidden-files: true
