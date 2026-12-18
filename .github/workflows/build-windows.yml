@@ -28,9 +28,9 @@ jobs:
             base-devel
             git
             mingw-w64-x86_64-gcc
-      - name: Attempt to enumerate rtlibs
-        shell: msys2 {0}
-        run: ls /mingw64/bin
+      # - name: Attempt to enumerate rtlibs
+        # shell: msys2 {0}
+        # run: ls /mingw64/bin
       - uses: actions/checkout@v3
       - name: Configure project
         shell: msys2 {0}
@@ -47,7 +47,7 @@ jobs:
       - name: Copy libraries
         shell: msys2 {0}
         run: |
-          rtlibs="$(echo /mingw64/bin/lib{atomic-1,gcc_s_seh-1,gomp-1,quadmath-0,ssp-0,stdc++-6,winpthread-1}.dll)"
+          rtlibs="$(echo /mingw64/bin/lib{gcc_s_seh-1,stdc++-6,winpthread-1}.dll)"
           mkdir INSTALL/lib/rtlibs
           cp $rtlibs INSTALL/lib/rtlibs/
           echo 'dont forget to copy libraries from rtlibs and lsp-r3d-wgl-lib.dll/lsp-r3d-wgl-lib-(some version).dll into the same folder as the .vst3/.clap/whatever if they fail to load' > INSTALL/lib/README.txt
