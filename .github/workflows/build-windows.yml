@@ -45,7 +45,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: build
-          path: /d/a/lsp-plugins/lsp-plugins/INSTALL/*
+          path: D:/a/lsp-plugins/lsp-plugins/INSTALL/*
           retention-days: 1
           overwrite: true
           include-hidden-files: true
