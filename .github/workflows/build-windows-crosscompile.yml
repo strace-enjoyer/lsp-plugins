@@ -32,8 +32,8 @@ jobs:
           export HOST_AR=ar
           export HOST_AS=as
           export HOST_LD=ld
-          export HOST_CXX=g++
-          export HOST_CC=gcc
+          export HOST_CXX="g++ -DUSE_LIBSNDFILE"
+          export HOST_CC="gcc -DUSE_LIBSNDFILE"
           make config CROSS_COMPILE=1 ADD_FEATURES="crosscompile" PLATFORM=Windows ARCHITECTURE=x86_64 PREFIX=/prefix VERBOSE=1 AR="$AR" AS="$AS" LD="$LD" CXX="$CXX" CC="$CC" HOST_AR="$HOST_AR" HOST_AS="$HOST_AS" HOST_LD="$HOST_LD" HOST_CXX="$HOST_CXX" HOST_CC="$HOST_CC"
       - name: Fetch project dependencies
         run: make fetch -j8
