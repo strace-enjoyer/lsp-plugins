@@ -12,23 +12,23 @@ env:
   VALGRIND_DEBUG_ARGS: --error-exitcode=255 --leak-check=full --track-origins=yes --keep-debuginfo=yes --suppressions=.github/workflows/valgrind.supp
 
 jobs:
-  debian_stable_crosscompile:
+  alpine_crosscompile:
     runs-on: ubuntu-latest
     container:
-      image: debian:stable
+      image: alpine:latest
     steps:
       - name: Update repositories
-        run: apt-get update
+        run: apk update
       - name: Install dependencies
-        run: apt-get -y install gcc g++ g++-mingw-w64-ucrt64 gcc-mingw-w64-ucrt64 mingw-w64-ucrt64-dev  git make php-cli pkg-config valgrind
+        run: apk add gcc g++ mingw-w64-gcc  git make php86 pkgconf valgrind
       - uses: actions/checkout@v3
       - name: Configure project for crosscompile
         run: |
-          export AR=/usr/bin/x86_64-w64-mingw32ucrt-ar
-          export AS=/usr/bin/x86_64-w64-mingw32ucrt-as
-          export LD="/usr/bin/x86_64-w64-mingw32ucrt-ld -Bstatic -lpthread -Bdynamic"
-          export CXX=/usr/bin/x86_64-w64-mingw32ucrt-g++
-          export CC=/usr/bin/x86_64-w64-mingw32ucrt-gcc
+          export AR=x86_64-w64-mingw32-ar
+          export AS=x86_64-w64-mingw32-as
+          export LD="x86_64-w64-mingw32-ld -Bstatic -lpthread -Bdynamic"
+          export CXX=x86_64-w64-mingw32-g++
+          export CC=x86_64-w64-mingw32-gcc
           export HOST_AR=ar
           export HOST_AS=as
           export HOST_LD=ld
