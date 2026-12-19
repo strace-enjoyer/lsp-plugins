@@ -28,15 +28,16 @@ jobs:
             base-devel
             git
             mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-winpthreads
       # - name: Attempt to enumerate rtlibs
         # shell: msys2 {0}
         # run: ls /mingw64/bin
-      - name: Investigate libpthread.a location
-        run: find / -name libpthread.a && exit 1
+      # - name: Investigate libpthread.a location
+      #   run: find / -name libpthread.a && exit 1
       - uses: actions/checkout@v3
       - name: Configure project
         shell: msys2 {0}
-        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld -Bstatic -L/usr/lib -lpthread -Bdynamic' CXX='g++ -Wl,-Bstatic -Wl,-L/usr/lib -Wl,-lpthread -Wl,-Bdynamic' CC='gcc -Wl,-Bstatic -Wl,-L/usr/lib -Wl,-lpthread -Wl,-Bdynamic'
+        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld -Bstatic -L/mingw64/lib -lpthread -Bdynamic' CXX='g++ -Wl,-Bstatic -Wl,-L/mingw64/lib -Wl,-lpthread -Wl,-Bdynamic' CC='gcc -Wl,-Bstatic -Wl,-L/mingw64/lib -Wl,-lpthread -Wl,-Bdynamic'
       - name: Fetch project dependencies
         shell: msys2 {0}
         run: make fetch
