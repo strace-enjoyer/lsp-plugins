@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v3
       - name: Configure project
         shell: msys2 {0}
-        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld -Bstatic'
+        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld -Bstatic' CXX='g++ -Wl,-Bstatic' CC='gcc -Wl,-Bstatic'
       - name: Fetch project dependencies
         shell: msys2 {0}
         run: make fetch
@@ -44,13 +44,6 @@ jobs:
       - name: Get binaries
         shell: msys2 {0}
         run: make install VERBOSE=1
-      - name: Copy libraries
-        shell: msys2 {0}
-        run: |
-          rtlibs="$(echo /mingw64/bin/lib{gcc_s_seh-1,stdc++-6,winpthread-1}.dll)"
-          mkdir INSTALL/lib/rtlibs
-          cp $rtlibs INSTALL/lib/rtlibs/
-          echo 'dont forget to copy libraries from rtlibs and lsp-r3d-wgl-lib.dll/lsp-r3d-wgl-lib-(some version).dll into the same folder as the .vst3/.clap/whatever if they fail to load' > INSTALL/lib/README.txt
       - name: Exfiltrate binaries
         uses: actions/upload-artifact@v7.0.2
         with:
