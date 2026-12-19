@@ -20,7 +20,7 @@ jobs:
       - name: Update repositories
         run: apk update
       - name: Install dependencies
-        run: apk add gcc g++ mingw-w64-gcc  git make php pkgconf valgrind linux-headers
+        run: apk add gcc g++ mingw-w64-gcc  git make php pkgconf valgrind linux-headers libsndfile-dev
       - uses: actions/checkout@v3
       - name: Configure project for crosscompile
         run: |
