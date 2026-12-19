@@ -12,7 +12,7 @@ env:
   VALGRIND_DEBUG_ARGS: --error-exitcode=255 --leak-check=full --track-origins=yes --keep-debuginfo=yes --suppressions=.github/workflows/valgrind.supp
 
 jobs:
-  debian_stable_no_ui:
+  debian_stable_crosscompile:
     runs-on: ubuntu-latest
     container:
       image: debian:stable
