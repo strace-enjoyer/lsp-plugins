@@ -31,6 +31,8 @@ jobs:
       # - name: Attempt to enumerate rtlibs
         # shell: msys2 {0}
         # run: ls /mingw64/bin
+      - name: Investigate libpthread.a location
+        run: find / -name libpthread.a && exit 1
       - uses: actions/checkout@v3
       - name: Configure project
         shell: msys2 {0}
