@@ -21,6 +21,8 @@ jobs:
         run: apk update
       - name: Install dependencies
         run: apk add gcc g++ mingw-w64-gcc  git make php pkgconf valgrind
+      - name: Test mingw ld and die early
+        run: x86_64-w64-mingw32-ld -Bstatic -lpthread -Bdynamic
       - uses: actions/checkout@v3
       - name: Configure project for crosscompile
         run: |
