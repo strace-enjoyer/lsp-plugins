@@ -22,13 +22,13 @@ jobs:
       - name: Install dependencies
         run: apk add gcc g++ mingw-w64-gcc  git make php pkgconf valgrind
       - name: Test mingw ld and die early
-        run: x86_64-w64-mingw32-ld -Bstatic -lpthread -Bdynamic
+        run: x86_64-w64-mingw32-ld -Bstatic 
       - uses: actions/checkout@v3
       - name: Configure project for crosscompile
         run: |
           export AR=x86_64-w64-mingw32-ar
           export AS=x86_64-w64-mingw32-as
-          export LD="x86_64-w64-mingw32-ld -Bstatic -lpthread -Bdynamic"
+          export LD="x86_64-w64-mingw32-ld -Bstatic"
           export CXX=x86_64-w64-mingw32-g++
           export CC=x86_64-w64-mingw32-gcc
           export HOST_AR=ar
