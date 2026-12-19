@@ -27,8 +27,8 @@ jobs:
           export AR=x86_64-w64-mingw32-ar
           export AS=x86_64-w64-mingw32-as
           export LD="x86_64-w64-mingw32-ld -Bstatic"
-          export CXX=x86_64-w64-mingw32-g++
-          export CC=x86_64-w64-mingw32-gcc
+          export CXX="x86_64-w64-mingw32-g++ -DPLATFORM_WINDOWS"
+          export CC="x86_64-w64-mingw32-gcc -DPLATFORM_WINDOWS"
           export HOST_AR=ar
           export HOST_AS=as
           export HOST_LD=ld
