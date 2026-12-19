@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v3
       - name: Configure project
         shell: msys2 {0}
-        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld -Bstatic' CXX='g++ -Wl,-Bstatic' CC='gcc -Wl,-Bstatic'
+        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld -Bstatic -L/usr/lib -lpthread -Bdynamic' CXX='g++ -Wl,-Bstatic -L/usr/lib -lpthread -Bdynamic' CC='gcc -Wl,-Bstatic -L/usr/lib -lpthread -Bdynamic'
       - name: Fetch project dependencies
         shell: msys2 {0}
         run: make fetch
