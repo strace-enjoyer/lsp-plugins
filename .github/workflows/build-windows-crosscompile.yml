@@ -1,0 +1,52 @@
+name: Build for just windows (via crosscompile)
+
+on:
+  workflow_dispatch: 
+
+env:
+  CARLA_BRIDGE_DUMMY: 1
+  CARLA_BRIDGE_TESTING: native
+  # FIXME some system library is causing memory leaks, switch to --leak-check=full when fixed
+  PLUGIN_METADATA: .build/target/lsp-plugin-fw/plugins.json
+  VALGRIND_ARGS: --error-exitcode=255 --leak-check=no --track-origins=yes --suppressions=.github/workflows/valgrind.supp
+  VALGRIND_DEBUG_ARGS: --error-exitcode=255 --leak-check=full --track-origins=yes --keep-debuginfo=yes --suppressions=.github/workflows/valgrind.supp
+
+jobs:
+  debian_stable_no_ui:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:stable
+    steps:
+      - name: Update repositories
+        run: apt-get update
+      - name: Install dependencies
+        run: apt-get -y install gcc g++ g++-mingw-w64-ucrt64 gcc-mingw-w64-ucrt64 git make php-cli pkg-config valgrind
+      - uses: actions/checkout@v3
+      - name: Set env for crosscompile
+        run: |
+          export AR=/usr/bin/x86_64-w64-mingw32ucrt-ar
+          export AS=/usr/bin/x86_64-w64-mingw32ucrt-as
+          export LD="/usr/bin/x86_64-w64-mingw32ucrt-ld -Bstatic -lpthread -Bdynamic"
+          export CXX=/usr/bin/x86_64-w64-mingw32ucrt-g++
+          export CC=/usr/bin/x86_64-w64-mingw32ucrt-gcc
+          export HOST_AR=ar
+          export HOST_AS=as
+          export HOST_LD=ld
+          export HOST_CXX=g++
+          export HOST_CC=gcc
+      - name: Configure project
+        run: make config CROSS_COMPILE=1 ADD_FEATURES="crosscompile" PLATFORM=Windows ARCHITECTURE=x86_64 PREFIX=/prefix VERBOSE=1
+      - name: Fetch project dependencies
+        run: make fetch -j8
+      - name: Build project
+        run: make VERBOSE=1 -j8
+      - name: Install binaries
+        run: make install
+      - name: Exfiltrate binaries
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: build
+          path: /prefix/lib/*
+          retention-days: 90
+          overwrite: true
+          include-hidden-files: true
