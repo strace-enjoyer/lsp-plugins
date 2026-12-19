@@ -20,7 +20,7 @@ jobs:
       - name: Update repositories
         run: apt-get update
       - name: Install dependencies
-        run: apt-get -y install gcc g++ g++-mingw-w64-ucrt64 gcc-mingw-w64-ucrt64 git make php-cli pkg-config valgrind
+        run: apt-get -y install gcc g++ g++-mingw-w64-ucrt64 gcc-mingw-w64-ucrt64 mingw-w64-ucrt64-dev  git make php-cli pkg-config valgrind
       - uses: actions/checkout@v3
       - name: Configure project for crosscompile
         run: |
