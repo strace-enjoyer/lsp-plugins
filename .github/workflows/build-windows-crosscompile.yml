@@ -22,7 +22,7 @@ jobs:
       - name: Install dependencies
         run: apt-get -y install gcc g++ g++-mingw-w64-ucrt64 gcc-mingw-w64-ucrt64 git make php-cli pkg-config valgrind
       - uses: actions/checkout@v3
-      - name: Set env for crosscompile
+      - name: Configure project for crosscompile
         run: |
           export AR=/usr/bin/x86_64-w64-mingw32ucrt-ar
           export AS=/usr/bin/x86_64-w64-mingw32ucrt-as
@@ -34,8 +34,7 @@ jobs:
           export HOST_LD=ld
           export HOST_CXX=g++
           export HOST_CC=gcc
-      - name: Configure project
-        run: make config CROSS_COMPILE=1 ADD_FEATURES="crosscompile" PLATFORM=Windows ARCHITECTURE=x86_64 PREFIX=/prefix VERBOSE=1 AR="$AR" AS="$AS" LD="$LD" CXX="$CXX" CC="$CC" HOST_AR="$HOST_AR" HOST_AS="$HOST_AS" HOST_LD="$HOST_LD" HOST_CXX="$HOST_CXX" HOST_CC="$HOST_CC"
+          make config CROSS_COMPILE=1 ADD_FEATURES="crosscompile" PLATFORM=Windows ARCHITECTURE=x86_64 PREFIX=/prefix VERBOSE=1 AR="$AR" AS="$AS" LD="$LD" CXX="$CXX" CC="$CC" HOST_AR="$HOST_AR" HOST_AS="$HOST_AS" HOST_LD="$HOST_LD" HOST_CXX="$HOST_CXX" HOST_CC="$HOST_CC"
       - name: Fetch project dependencies
         run: make fetch -j8
       - name: Build project
