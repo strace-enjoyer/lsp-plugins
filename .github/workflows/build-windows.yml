@@ -40,8 +40,7 @@ jobs:
       - uses: actions/checkout@v3
       - name: Configure project
         shell: msys2 {0}
-        # https://github.com/kcat/openal-soft/commit/a7fa088e37678ef9f56bc2bd67c8179aabf18b36
-        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld -static' CXX='g++ -Wl,-static' CC='gcc -Wl,-static'
+        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld --push-state -Bstatic --whole-archive -L/mingw64/lib -lwinpthread --pop-state' CXX='g++ -Wl,--push-state,-Bstatic,--whole-archive,-L/mingw64/lib,-lwinpthread,--pop-state' CC='gcc -Wl,--push-state,-Bstatic,--whole-archive,-L/mingw64/lib,-lwinpthread,--pop-state'
       - name: Fetch project dependencies
         shell: msys2 {0}
         run: make fetch
