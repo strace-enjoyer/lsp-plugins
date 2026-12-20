@@ -29,6 +29,9 @@ jobs:
             git
             mingw-w64-x86_64-gcc
             mingw-w64-x86_64-winpthreads
+      - name: Delete dll(.a) for libwinpthread
+        shell: msys2 {0}
+        run: rm /mingw64/bin/libwinpthread.dll*
       # - name: Attempt to enumerate rtlibs
         # shell: msys2 {0}
         # run: ls /mingw64/bin
@@ -38,7 +41,7 @@ jobs:
       - name: Configure project
         shell: msys2 {0}
         # https://github.com/kcat/openal-soft/commit/a7fa088e37678ef9f56bc2bd67c8179aabf18b36
-        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld --push-state -Bstatic -L/mingw64/lib -lstdc++ -lwinpthread --pop-state' CXX='g++ -Wl,--push-state,-Bstatic,-L/mingw64/lib,-lstdc++,-lwinpthread,--pop-state' CC='gcc -Wl,--push-state,-Bstatic,-L/mingw64/lib,-lstdc++,-lwinpthread,--pop-state'
+        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld -static' CXX='g++ -Wl,-static' CC='gcc -Wl,-static'
       - name: Fetch project dependencies
         shell: msys2 {0}
         run: make fetch
