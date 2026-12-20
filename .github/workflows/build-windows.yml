@@ -31,7 +31,7 @@ jobs:
             mingw-w64-x86_64-winpthreads
       - name: Delete dll(.a) for libwinpthread
         shell: msys2 {0}
-        run: rm /mingw64/bin/libwinpthread.dll*
+        run: rm /mingw64/bin/libwinpthread-1.dll*
       # - name: Attempt to enumerate rtlibs
         # shell: msys2 {0}
         # run: ls /mingw64/bin
