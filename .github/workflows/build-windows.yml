@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v3
       - name: Configure project
         shell: msys2 {0}
-        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld --push-state -Bstatic --whole-archive -L/mingw64/lib -lwinpthread --no-whole-archive --pop-state' CXX='g++ -Wl,--push-state,-Bstatic,--whole-archive,-L/mingw64/lib,-lwinpthread,--no-whole-archive,--pop-state' CC='gcc -Wl,--push-state,-Bstatic,--whole-archive,-L/mingw64/lib,-lwinpthread,--no-whole-archive,--pop-state'
+        run: make config FEATURES='strict clap ladspa lv2 ui vst2 vst3' LD='ld --push-state -Bstatic --whole-archive -L/usr/lib -lwinpthread --no-whole-archive --pop-state' CXX='g++ -Wl,--push-state,-Bstatic,--whole-archive,-L/usr/lib,-lwinpthread,--no-whole-archive,--pop-state' CC='gcc -Wl,--push-state,-Bstatic,--whole-archive,-L/usr/lib,-lwinpthread,--no-whole-archive,--pop-state'
       - name: Fetch project dependencies
         shell: msys2 {0}
         run: make fetch
