@@ -29,6 +29,11 @@ jobs:
             git
             mingw-w64-x86_64-gcc
             mingw-w64-x86_64-winpthreads-stub
+      - name: Debug print toolchain versions
+        shell: msys2 {0}
+        run: |
+          which g++
+          g++ -v
       # - name: Delete dll(.a) for libwinpthread
       #   shell: msys2 {0}
       #   run: rm /mingw64/bin/libwinpthread-1.dll*
