@@ -28,7 +28,7 @@ jobs:
             base-devel
             git
             mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-winpthreads-stub
+            mingw-w64-x86_64-winpthreads
       - name: Debug print toolchain versions
         shell: msys2 {0}
         run: |
